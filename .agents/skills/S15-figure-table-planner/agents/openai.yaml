@@ -1,0 +1,7 @@
+interface:
+  display_name: "S15 Figure/Table Planner"
+  short_description: "规划图表系统、三线表与视觉论证路径。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "S09 Full-text Reading Agent"
+  short_description: "对纳入文献进行全文精读并产出 study cards。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "S27 Resubmission Readiness Checker"
+  short_description: "检查返修包是否可再投稿。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

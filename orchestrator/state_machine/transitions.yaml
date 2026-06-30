@@ -1,0 +1,165 @@
+transitions:
+  - from: INIT
+    to: SCOPING
+    event: project_created
+
+  - from: SCOPING
+    to: SEARCH_DESIGN
+    event: S01_success
+
+  - from: SEARCH_DESIGN
+    to: SEARCH_DESIGN
+    event: S02_success
+
+  - from: SEARCH_DESIGN
+    to: RETRIEVAL
+    event: S03_success
+
+  - from: RETRIEVAL
+    to: SCREENING_PREP
+    event: S04_success
+
+  - from: SCREENING_PREP
+    to: GATE_1
+    event: S05_success
+
+  - from: GATE_1
+    to: BENCHMARKING
+    event: human_approved
+  - from: GATE_1
+    to: SEARCH_DESIGN
+    event: human_revision_required
+
+  - from: BENCHMARKING
+    to: ZOTERO_SYNC
+    event: S06_success
+
+  - from: ZOTERO_SYNC
+    to: FULLTEXT_READING
+    event: S07_success
+
+  - from: FULLTEXT_READING
+    to: FULLTEXT_READING
+    event: S08_success
+
+  - from: FULLTEXT_READING
+    to: EVIDENCE_BUILD
+    event: S09_success
+
+  - from: EVIDENCE_BUILD
+    to: BIAS_ASSESSMENT
+    event: S10_success
+
+  - from: BIAS_ASSESSMENT
+    to: CONFLICT_MAPPING
+    event: S11_success
+
+  - from: CONFLICT_MAPPING
+    to: GATE_2
+    event: S12_success
+
+  - from: GATE_2
+    to: NARRATIVE_DESIGN
+    event: human_approved
+  - from: GATE_2
+    to: FULLTEXT_READING
+    event: human_revision_required
+
+  - from: NARRATIVE_DESIGN
+    to: OUTLINE_BUILD
+    event: S13_success
+
+  - from: OUTLINE_BUILD
+    to: VISUAL_PLANNING
+    event: S14_success
+
+  - from: VISUAL_PLANNING
+    to: SECTION_WRITING
+    event: S15_success
+
+  - from: SECTION_WRITING
+    to: SECTION_WRITING
+    event: S16_success
+
+  - from: SECTION_WRITING
+    to: SECTION_WRITING
+    event: S17_success
+
+  - from: SECTION_WRITING
+    to: SECTION_WRITING
+    event: S18_success
+
+  - from: SECTION_WRITING
+    to: MANUSCRIPT_ASSEMBLY
+    event: S19_success
+
+  - from: MANUSCRIPT_ASSEMBLY
+    to: GATE_3
+    event: S20_success
+
+  - from: GATE_3
+    to: JOURNAL_MATCHING
+    event: human_approved
+  - from: GATE_3
+    to: OUTLINE_BUILD
+    event: human_revision_required
+
+  - from: JOURNAL_MATCHING
+    to: STYLE_ADAPTATION
+    event: S21_success
+
+  - from: STYLE_ADAPTATION
+    to: SUBMISSION_PACKAGING
+    event: S22_success
+
+  - from: SUBMISSION_PACKAGING
+    to: SUBMISSION_PACKAGING
+    event: S23_success
+
+  - from: SUBMISSION_PACKAGING
+    to: GATE_4
+    event: S24_success
+
+  - from: GATE_4
+    to: DONE
+    event: human_approved
+  - from: GATE_4
+    to: JOURNAL_MATCHING
+    event: human_revision_required
+
+  - from: DONE
+    to: REVIEWER_RESPONSE
+    event: reviewer_comments_received
+
+  - from: REVIEWER_RESPONSE
+    to: REVISION_MAPPING
+    event: S25_success
+
+  - from: REVISION_MAPPING
+    to: RESUBMISSION_READY
+    event: S26_success
+
+  - from: RESUBMISSION_READY
+    to: DONE
+    event: S27_success
+
+  # Failure / recovery
+  - from: SCOPING
+    to: BLOCKED
+    event: skill_failed
+  - from: SEARCH_DESIGN
+    to: BLOCKED
+    event: skill_failed
+  - from: EVIDENCE_BUILD
+    to: BLOCKED
+    event: skill_failed
+  - from: SECTION_WRITING
+    to: BLOCKED
+    event: skill_failed
+  - from: SUBMISSION_PACKAGING
+    to: BLOCKED
+    event: skill_failed
+
+  - from: BLOCKED
+    to: SCOPING
+    event: human_unblocked

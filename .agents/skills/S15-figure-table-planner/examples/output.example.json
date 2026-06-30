@@ -1,0 +1,11 @@
+{
+  "skill_id": "S15",
+  "expected_outputs": [
+    "figure_table_plan.xlsx",
+    "visual_claim_map.json"
+  ],
+  "gate": "G3",
+  "qa_hooks": [
+    "Q05"
+  ]
+}

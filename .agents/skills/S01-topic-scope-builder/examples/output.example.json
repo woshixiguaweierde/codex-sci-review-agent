@@ -1,0 +1,11 @@
+{
+  "skill_id": "S01",
+  "expected_outputs": [
+    "project_brief.json",
+    "scope_map.md"
+  ],
+  "gate": "G1",
+  "qa_hooks": [
+    "Q04"
+  ]
+}

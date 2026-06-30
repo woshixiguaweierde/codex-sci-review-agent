@@ -1,0 +1,7 @@
+{
+  "skill_id": "S06",
+  "required_inputs": {
+    "master_records.csv": "<master_records.csv>",
+    "topic_keywords": "<topic_keywords>"
+  }
+}

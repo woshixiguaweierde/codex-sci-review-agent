@@ -1,0 +1,7 @@
+interface:
+  display_name: "S12 Conflict Consensus Mapper"
+  short_description: "梳理证据共识、冲突与不确定性簇。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

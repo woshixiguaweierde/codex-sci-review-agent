@@ -1,0 +1,27 @@
+retry:
+  max_attempts: 3
+  strategy:
+    - attempt: 1
+      action: retry_same_skill_with_error_context
+    - attempt: 2
+      action: narrower_fallback_via_checkpoint_manager
+    - attempt: 3
+      action: escalate_to_BLOCKED
+
+failure_thresholds:
+  schema_validation:
+    max_failures_per_field: 2
+  evidence_claim:
+    max_critical_failures: 0
+  citation_integrity:
+    max_unresolved_cites: 5
+
+parallel_tasks:
+  allow_parallel:
+    - multi_database_retrieval
+    - fulltext_reading_study_cards
+    - journal_fit_evaluation
+  require_serial:
+    - search_plan_generation
+    - outline_graph_generation
+    - journalized_manuscript_generation

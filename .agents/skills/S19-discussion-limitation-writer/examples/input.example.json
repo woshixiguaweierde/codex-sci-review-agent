@@ -1,0 +1,8 @@
+{
+  "skill_id": "S19",
+  "required_inputs": {
+    "all_sections": "<all_sections>",
+    "conflict_clusters.json": "<conflict_clusters.json>",
+    "bias_assessment.csv": "<bias_assessment.csv>"
+  }
+}

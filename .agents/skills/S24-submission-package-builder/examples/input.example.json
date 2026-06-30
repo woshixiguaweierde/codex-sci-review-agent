@@ -1,0 +1,9 @@
+{
+  "skill_id": "S24",
+  "required_inputs": {
+    "manuscript_journalized.md": "<manuscript_journalized.md>",
+    "figures": "<figures>",
+    "tables": "<tables>",
+    "cover_letter.md": "<cover_letter.md>"
+  }
+}

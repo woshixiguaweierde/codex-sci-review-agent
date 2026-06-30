@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "decision_date", "inclusion_criteria_applied", "exclusion_criteria_applied", "total_screened", "total_included", "total_excluded", "decisions"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "decision_date": { "type": "string", "format": "date-time" },
+    "inclusion_criteria_applied": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "exclusion_criteria_applied": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "total_screened": { "type": "integer" },
+    "total_included": { "type": "integer" },
+    "total_excluded": { "type": "integer" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "decision", "reason"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "title": { "type": "string" },
+          "decision": {
+            "type": "string",
+            "enum": ["include", "exclude", "unclear"]
+          },
+          "reason": { "type": "string" },
+          "screened_by": { "type": "string" },
+          "screened_at": { "type": "string" }
+        }
+      }
+    },
+    "prisma_flow": {
+      "type": "object",
+      "properties": {
+        "identification": { "type": "integer" },
+        "screening": { "type": "integer" },
+        "eligibility": { "type": "integer" },
+        "included": { "type": "integer" }
+      }
+    }
+  }
+}

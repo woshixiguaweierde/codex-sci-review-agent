@@ -1,0 +1,7 @@
+interface:
+  display_name: "S13 Narrative Spine Designer"
+  short_description: "生成综述叙事主线与论证骨架。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

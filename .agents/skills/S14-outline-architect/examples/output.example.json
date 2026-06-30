@@ -1,0 +1,11 @@
+{
+  "skill_id": "S14",
+  "expected_outputs": [
+    "outline_graph.json",
+    "outline.md"
+  ],
+  "gate": "G3",
+  "qa_hooks": [
+    "Q04"
+  ]
+}

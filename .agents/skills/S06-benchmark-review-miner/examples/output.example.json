@@ -1,0 +1,11 @@
+{
+  "skill_id": "S06",
+  "expected_outputs": [
+    "benchmark_reviews.csv",
+    "benchmark_notes.md"
+  ],
+  "gate": "G2",
+  "qa_hooks": [
+    "Q02"
+  ]
+}

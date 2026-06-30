@@ -1,0 +1,8 @@
+{
+  "skill_id": "S17",
+  "required_inputs": {
+    "outline_graph.json": "<outline_graph.json>",
+    "evidence_matrix.json": "<evidence_matrix.json>",
+    "visual_claim_map.json": "<visual_claim_map.json>"
+  }
+}

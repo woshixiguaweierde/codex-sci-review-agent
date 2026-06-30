@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "query_version",
+    "question",
+    "databases",
+    "query_blocks",
+    "inclusion_criteria",
+    "exclusion_criteria"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "query_version": { "type": "string" },
+    "question": { "type": "string" },
+    "databases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "query", "date_run"],
+        "properties": {
+          "name": { "type": "string" },
+          "query": { "type": "string" },
+          "date_run": { "type": "string" },
+          "results_count": { "type": ["integer", "null"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "query_blocks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "inclusion_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "exclusion_criteria": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "date_range": {
+          "type": "object",
+          "properties": {
+            "start": { "type": "string" },
+            "end": { "type": "string" }
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "article_types": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

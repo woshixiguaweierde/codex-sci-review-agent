@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "resolution_date", "total_to_resolve", "resolved", "unresolved"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "resolution_date": { "type": "string", "format": "date-time" },
+    "total_to_resolve": { "type": "integer" },
+    "resolved": { "type": "integer" },
+    "unresolved": { "type": "integer" },
+    "resolved_items": { "type": "array", "items": { "type": "object" } },
+    "unresolved_items": { "type": "array", "items": { "type": "object" } }
+  }
+}

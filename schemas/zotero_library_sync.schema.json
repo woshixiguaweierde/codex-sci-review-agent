@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "sync_date", "collection_map", "items_ingested"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "sync_date": { "type": "string", "format": "date-time" },
+    "collection_map": {
+      "type": "object",
+      "properties": {
+        "root": { "type": "string" },
+        "by_stage": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "by_chapter": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "items_ingested": { "type": "integer" },
+    "items_failed": { "type": "integer" },
+    "failed_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "attachments_resolved": { "type": "integer" }
+  }
+}

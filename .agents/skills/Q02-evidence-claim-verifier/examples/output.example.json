@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q02",
+  "expected_outputs": [
+    "qa_evidence_claim.json"
+  ],
+  "gate": "NONE",
+  "qa_hooks": []
+}

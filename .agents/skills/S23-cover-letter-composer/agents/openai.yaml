@@ -1,0 +1,7 @@
+interface:
+  display_name: "S23 Cover Letter Composer"
+  short_description: "生成投稿信与创新点摘要。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

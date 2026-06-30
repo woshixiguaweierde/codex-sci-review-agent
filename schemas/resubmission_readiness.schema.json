@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["run_id", "readiness", "checklist", "checked_at"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "readiness": { "type": "string", "enum": ["ready", "minor_issues", "major_issues", "not_ready"] },
+    "checklist": { "type": "array", "items": { "type": "object" } },
+    "findings": { "type": "array", "items": { "type": "object" } },
+    "checked_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "S22 Journal Style Adapter"
+  short_description: "按目标期刊语言与版式风格润色整稿。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "S08 PDF Metadata Resolver"
+  short_description: "对附件 PDF 做元数据补全与父条目修复。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

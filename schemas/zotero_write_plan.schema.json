@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "generated_at",
+    "mode",
+    "write_enabled",
+    "dry_run",
+    "batch_limit",
+    "total_records",
+    "matched_count",
+    "missing_count",
+    "planned_creates",
+    "planned_batches"
+  ],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "mode": { "type": "string", "enum": ["dry_run", "api_write"] },
+    "write_enabled": { "type": "boolean" },
+    "dry_run": { "type": "boolean" },
+    "batch_limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "total_records": { "type": "integer", "minimum": 0 },
+    "matched_count": { "type": "integer", "minimum": 0 },
+    "missing_count": { "type": "integer", "minimum": 0 },
+    "planned_batches": { "type": "integer", "minimum": 0 },
+    "planned_creates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "item_type"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "doi": { "type": "string" },
+          "pmid": { "type": "string" },
+          "pmcid": { "type": "string" },
+          "title": { "type": "string" },
+          "item_type": { "type": "string", "enum": ["journalArticle"] }
+        }
+      }
+    },
+    "created_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string" },
+          "doi": { "type": "string" },
+          "zotero_key": { "type": "string" }
+        }
+      }
+    },
+    "failed_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string" },
+          "doi": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "zotero": {
+      "type": "object",
+      "properties": {
+        "configured": { "type": "boolean" },
+        "library_type": { "type": "string" },
+        "library_id_present": { "type": "boolean" },
+        "api_key_present": { "type": "boolean" },
+        "username_present": { "type": "boolean" }
+      }
+    },
+    "error": { "type": "string" }
+  }
+}

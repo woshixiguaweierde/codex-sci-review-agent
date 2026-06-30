@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q03 Screening Consistency Auditor"
+  short_description: "检查检索去重与纳排规则是否一致。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

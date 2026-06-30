@@ -1,0 +1,8 @@
+{
+  "skill_id": "S26",
+  "required_inputs": {
+    "manuscript_old": "<manuscript_old>",
+    "manuscript_new": "<manuscript_new>",
+    "rebuttal_matrix.csv": "<rebuttal_matrix.csv>"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "title_working",
+    "research_direction",
+    "review_type",
+    "primary_question",
+    "scope_in",
+    "scope_out",
+    "target_audience",
+    "databases",
+    "language_policy",
+    "created_at"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "title_working": { "type": "string" },
+    "research_direction": { "type": "string" },
+    "review_type": {
+      "type": "string",
+      "enum": ["narrative", "systematic", "scoping", "umbrella", "hybrid"]
+    },
+    "primary_question": { "type": "string" },
+    "secondary_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "scope_in": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "scope_out": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "target_audience": { "type": "string" },
+    "databases": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "language_policy": { "type": ["string", "array"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

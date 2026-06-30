@@ -1,0 +1,86 @@
+# Cardiovascular Disease Ontology — Term Normalization Map
+
+# Gene / Protein Names
+canonical_terms:
+  # VSMC markers
+  ACTA2:
+    canonical: "ACTA2 (α-SMA)"
+    type: gene
+    variants: ["ACTA2", "α-SMA", "alpha-SMA", "SMA", "smooth muscle actin", "SM actin", "α-smooth muscle actin"]
+    external_ids:
+      ncbi_gene: "59"
+      uniprot: "P62736"
+
+  MYH11:
+    canonical: "MYH11 (SM-MHC)"
+    type: gene
+    variants: ["MYH11", "SM-MHC", "smooth muscle myosin heavy chain", "SMMHC", "myosin heavy chain 11"]
+    external_ids:
+      ncbi_gene: "4629"
+
+  TAGLN:
+    canonical: "TAGLN (SM22α)"
+    type: gene
+    variants: ["TAGLN", "SM22", "SM22α", "SM22alpha", "transgelin", "SM22-alpha"]
+    external_ids:
+      ncbi_gene: "6876"
+
+  CNN1:
+    canonical: "CNN1 (Calponin-1)"
+    type: gene
+    variants: ["CNN1", "calponin", "calponin-1", "h1-calponin", "basic calponin"]
+    external_ids:
+      ncbi_gene: "1264"
+
+  # Key transcription factors
+  SRF:
+    canonical: "SRF"
+    type: gene
+    variants: ["SRF", "serum response factor", "p67SRF"]
+    external_ids:
+      ncbi_gene: "6722"
+
+  MYOCD:
+    canonical: "MYOCD (Myocardin)"
+    type: gene
+    variants: ["MYOCD", "myocardin", "MYOCD", "myocardin-related transcription factor"]
+    external_ids:
+      ncbi_gene: "93649"
+
+  # Model organisms
+  APOE_KO:
+    canonical: "ApoE-/- mouse"
+    type: model
+    variants: ["ApoE KO", "ApoE-/-", "ApoE knockout", "apoE-deficient", "Apoe-/-", "Apoe tm1Unc"]
+    external_ids:
+      mgi: "88057"
+
+  LDLR_KO:
+    canonical: "Ldlr-/- mouse"
+    type: model
+    variants: ["LDLR KO", "Ldlr-/-", "LDL receptor knockout", "LDLR-/-"]
+    external_ids:
+      mgi: "96765"
+
+  # Disease terms
+  ATHEROSCLEROSIS:
+    canonical: "atherosclerosis"
+    type: disease
+    variants: ["atherosclerosis", "atherogenesis", "atherosclerotic", "plaque formation", "arterial plaque", "atheroma"]
+    external_ids:
+      mesh: "D050197"
+
+  VSMC_PHENOTYPIC_SWITCH:
+    canonical: "VSMC phenotypic switching"
+    type: process
+    variants:
+      - "VSMC phenotypic switching"
+      - "VSMC phenotype switching"
+      - "VSMC phenotypic modulation"
+      - "VSMC phenotype modulation"
+      - "VSMC phenotypic transition"
+      - "VSMC phenotype transition"
+      - "vascular smooth muscle cell phenotypic switching"
+      - "contractile-to-synthetic switching"
+      - "smooth muscle cell dedifferentiation"
+      - "VSMC de-differentiation"

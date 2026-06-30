@@ -1,0 +1,12 @@
+{
+  "skill_id": "S24",
+  "expected_outputs": [
+    "submission_package/",
+    "submission_manifest.json"
+  ],
+  "gate": "G4",
+  "qa_hooks": [
+    "Q01",
+    "Q06"
+  ]
+}

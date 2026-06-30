@@ -1,0 +1,11 @@
+{
+  "skill_id": "S02",
+  "expected_outputs": [
+    "candidate_questions.csv",
+    "gap_map.md"
+  ],
+  "gate": "G1",
+  "qa_hooks": [
+    "Q02"
+  ]
+}

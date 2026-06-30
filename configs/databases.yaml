@@ -1,0 +1,35 @@
+databases:
+  primary:
+    - name: PubMed
+      type: bibliographic
+      api: entrez
+      base_url: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
+    - name: Web of Science
+      type: bibliographic
+      api: wos
+    - name: Scopus
+      type: bibliographic
+      api: elsevier
+    - name: Embase
+      type: bibliographic
+      api: embase
+  secondary:
+    - name: Cochrane Library
+      type: systematic_reviews
+    - name: Google Scholar
+      type: general
+      note: "Use only for grey literature and citation tracking; not as primary source"
+
+retrieval:
+  max_results_per_db: 5000
+  dedup_method: "doi_fuzzy_title_year"
+  export_formats:
+    - ris
+    - bibtex
+    - csv
+
+zotero:
+  collection_root: "Codex Reviews"
+  metadata_first: true
+  pdf_fallback: true
+  sync_mode: incremental

@@ -1,0 +1,7 @@
+interface:
+  display_name: "S19 Discussion Limitation Writer"
+  short_description: "撰写讨论、局限与未来展望。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

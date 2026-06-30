@@ -1,0 +1,8 @@
+{
+  "skill_id": "S27",
+  "required_inputs": {
+    "response_letter.md": "<response_letter.md>",
+    "manuscript_new": "<manuscript_new>",
+    "revision_diff_report.md": "<revision_diff_report.md>"
+  }
+}

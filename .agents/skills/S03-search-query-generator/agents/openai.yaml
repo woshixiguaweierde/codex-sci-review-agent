@@ -1,0 +1,7 @@
+interface:
+  display_name: "S03 Search Query Generator"
+  short_description: "把科学问题翻译为多数据库检索式。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

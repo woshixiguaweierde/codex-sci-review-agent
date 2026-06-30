@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["source_id", "success", "channel", "fulltext_status", "fulltext_verified", "pmc_oa_status"],
+    "properties": {
+      "source_id": { "type": "string" },
+      "doi": { "type": "string" },
+      "pmid": { "type": "string" },
+      "pmcid": { "type": "string" },
+      "title": { "type": "string" },
+      "success": { "type": "boolean" },
+      "channel": { "type": "string" },
+      "pdf_path": { "type": "string" },
+      "source_url": { "type": "string" },
+      "fulltext_bundle": { "type": "string" },
+      "fulltext_status": {
+        "type": "string",
+        "enum": ["pdf_text_extracted", "pmc_html_text_extracted", "pmc_jats_text_extracted", "pmc_tgz_text_extracted", "zotero_pdf_text_extracted", "zotero_pdf_text_unavailable", "pdf_downloaded_text_unavailable", "abstract_only"]
+      },
+      "fulltext_verified": { "type": "boolean" },
+      "page_count": { "type": "integer", "minimum": 0 },
+      "char_count": { "type": "integer", "minimum": 0 },
+      "pmc_oa_status": {
+        "type": "string",
+        "enum": ["not_checked", "oa_pdf_available", "oa_no_pdf_link", "not_open_access", "oa_lookup_error"]
+      },
+      "pmc_oa_error_code": { "type": "string" },
+      "pmc_oa_license": { "type": "string" },
+      "pmc_oa_pdf_url": { "type": "string" },
+      "pmc_oa_tgz_url": { "type": "string" },
+      "zotero_existing_attachment_pdf": { "type": "boolean" },
+      "error": { "type": "string" }
+    }
+  }
+}

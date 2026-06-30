@@ -1,0 +1,7 @@
+interface:
+  display_name: "S20 Reference Consistency Assembler"
+  short_description: "合并整稿并建立 citation_map。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+{
+  "skill_id": "Q02",
+  "required_inputs": {
+    "evidence_matrix.json": "<evidence_matrix.json>",
+    "manuscript_text_or_notes": "<manuscript_text_or_notes>"
+  }
+}

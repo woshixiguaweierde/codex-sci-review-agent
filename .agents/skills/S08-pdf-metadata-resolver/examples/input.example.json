@@ -1,0 +1,7 @@
+{
+  "skill_id": "S08",
+  "required_inputs": {
+    "pdfs_": "<pdfs/>",
+    "zotero_sync_report.json": "<zotero_sync_report.json>"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "skill_id": "S04",
+  "expected_outputs": [
+    "retrieval_manifest.json",
+    "raw_exports/"
+  ],
+  "gate": "G1",
+  "qa_hooks": [
+    "Q03"
+  ]
+}

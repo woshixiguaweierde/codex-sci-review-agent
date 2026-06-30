@@ -1,0 +1,60 @@
+gates:
+  - id: GATE_1
+    name: 选题与检索式确认
+    position: after SCREENING_PREP
+    requires_approval:
+      - question framing (primary_question, scope boundaries)
+      - database list (databases in search_plan.json)
+      - search queries (db_queries/ for each database)
+      - inclusion/exclusion draft criteria
+    block_if:
+      - search_plan.json fails schema validation
+      - Q03 screening consistency audit returns blocking failures
+    on_approve: advance to BENCHMARKING
+    on_reject: return to SEARCH_DESIGN
+
+  - id: GATE_2
+    name: 纳入文献与证据矩阵确认
+    position: after CONFLICT_MAPPING
+    requires_approval:
+      - core included studies (evidence_matrix.json)
+      - evidence matrix completeness (field integrity check)
+      - conflict clusters (conflict_clusters.json)
+      - benchmark review set (benchmark_reviews.csv)
+    block_if:
+      - evidence_matrix.json fails schema validation
+      - Q02 evidence-claim verifier returns critical failures
+      - ">10% rows in evidence_matrix missing source_id"
+    on_approve: advance to NARRATIVE_DESIGN
+    on_reject: return to FULLTEXT_READING
+
+  - id: GATE_3
+    name: 大纲与图表系统确认
+    position: after MANUSCRIPT_ASSEMBLY
+    requires_approval:
+      - narrative spine (narrative_spine.md)
+      - section tree (outline_graph.json)
+      - visual logic (figure_table_plan.xlsx)
+      - chapter priorities and balance
+    block_if:
+      - outline_graph.json fails schema validation
+      - Q04 structure balance auditor returns blocking failures
+      - Q05 figure-table consistency returns critical failures
+      - Q02 evidence-claim verification fails on key section claims
+    on_approve: advance to JOURNAL_MATCHING
+    on_reject: return to OUTLINE_BUILD
+
+  - id: GATE_4
+    name: 目标期刊与投稿包确认
+    position: after SUBMISSION_PACKAGING
+    requires_approval:
+      - target journal (journal_fit_report.json)
+      - style adaptation (manuscript_journalized.md)
+      - cover letter (cover_letter.md)
+      - completeness of submission package (submission_manifest.json)
+    block_if:
+      - journal_fit_report.json fails schema validation
+      - Q06 journal compliance returns blocking failures
+      - Q01 citation integrity returns critical failures
+    on_approve: advance to DONE
+    on_reject: return to JOURNAL_MATCHING

@@ -1,0 +1,28 @@
+name: {{journal_name}}
+issn: {{issn}}
+publisher: {{publisher}}
+url: {{submission_url}}
+
+## Scope
+{{scope}}
+
+## Article Types Accepted
+{{article_types}}
+
+## Format Requirements
+- word_limit: {{word_limit}}
+- abstract_structure: {{abstract_structure}}
+- abstract_word_limit: {{abstract_word_limit}}
+- max_figures: {{max_figures}}
+- max_tables: {{max_tables}}
+- reference_style: {{reference_style}}
+- max_references: {{max_references}}
+
+## Manuscript Structure
+{{manuscript_structure}}
+
+## Submission Checklist
+{{submission_checklist}}
+
+## Review Process
+{{review_process}}

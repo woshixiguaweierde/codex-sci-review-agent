@@ -1,0 +1,7 @@
+interface:
+  display_name: "S04 Retrieval Runner"
+  short_description: "执行多数据库检索并导出原始结果。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

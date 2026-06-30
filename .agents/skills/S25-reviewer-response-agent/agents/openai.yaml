@@ -1,0 +1,7 @@
+interface:
+  display_name: "S25 Reviewer Response Agent"
+  short_description: "生成审稿意见逐条回应。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

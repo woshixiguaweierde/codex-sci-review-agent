@@ -1,0 +1,65 @@
+# General Biology / Cross-Domain Ontology
+
+canonical_terms:
+  # Common experimental methods
+  WESTERN_BLOT:
+    canonical: "Western blot"
+    type: method
+    variants: ["Western blot", "western blot", "WB", "immunoblot", "immunoblotting", "Western blotting", "protein blot"]
+
+  QPCR:
+    canonical: "qRT-PCR"
+    type: method
+    variants: ["qRT-PCR", "qPCR", "RT-qPCR", "real-time PCR", "quantitative PCR", "real-time RT-PCR", "quantitative real-time PCR"]
+
+  IMMUNOFLUORESCENCE:
+    canonical: "immunofluorescence"
+    type: method
+    variants: ["immunofluorescence", "IF", "immunofluorescent", "immunofluorescence staining", "IF staining", "immunocytochemistry", "ICC"]
+
+  IMMUNOHISTOCHEMISTRY:
+    canonical: "immunohistochemistry"
+    type: method
+    variants: ["immunohistochemistry", "IHC", "immunohistochemical", "immunohistochemical staining", "IHC staining"]
+
+  CHIP:
+    canonical: "ChIP"
+    type: method
+    variants: ["ChIP", "chromatin immunoprecipitation", "ChIP-seq", "ChIP-qPCR", "ChIP assay"]
+
+  RNA_SEQ:
+    canonical: "RNA-seq"
+    type: method
+    variants: ["RNA-seq", "RNAseq", "RNA sequencing", "RNA-Seq", "transcriptome sequencing", "whole transcriptome sequencing"]
+
+  # Common statistical terms
+  P_VALUE:
+    canonical: "p-value"
+    type: statistic
+    variants: ["p value", "p-value", "P value", "P-value", "p.val", "pval"]
+
+  STUDENT_T:
+    canonical: "Student's t-test"
+    type: statistic
+    variants: ["t-test", "Student's t test", "Student t-test", "two-sample t-test", "unpaired t-test", "paired t-test"]
+
+  ANOVA:
+    canonical: "ANOVA"
+    type: statistic
+    variants: ["ANOVA", "analysis of variance", "one-way ANOVA", "two-way ANOVA", "repeated measures ANOVA"]
+
+  # Common result descriptors
+  SIGNIFICANT:
+    canonical: "statistically significant"
+    type: qualifier
+    variants: ["significant", "statistically significant", "significantly", "sig.", "p < 0.05"]
+
+  UPREGULATED:
+    canonical: "upregulated"
+    type: direction
+    variants: ["upregulated", "up-regulated", "increased expression", "overexpressed", "over-expression", "enhanced expression", "elevated", "induced"]
+
+  DOWNREGULATED:
+    canonical: "downregulated"
+    type: direction
+    variants: ["downregulated", "down-regulated", "decreased expression", "underexpressed", "reduced expression", "suppressed", "inhibited", "knocked down"]

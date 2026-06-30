@@ -1,0 +1,13 @@
+{
+  "skill_id": "S20",
+  "expected_outputs": [
+    "manuscript_full.md",
+    "references.bib",
+    "citation_map.json"
+  ],
+  "gate": "G3",
+  "qa_hooks": [
+    "Q01",
+    "Q02"
+  ]
+}

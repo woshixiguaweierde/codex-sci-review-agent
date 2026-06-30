@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q06",
+  "expected_outputs": [
+    "qa_journal_compliance.json"
+  ],
+  "gate": "NONE",
+  "qa_hooks": []
+}

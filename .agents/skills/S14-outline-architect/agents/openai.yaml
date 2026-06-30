@@ -1,0 +1,7 @@
+interface:
+  display_name: "S14 Outline Architect"
+  short_description: "把叙事主线转为可写作章节树。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

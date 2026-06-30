@@ -1,0 +1,41 @@
+# Thresholds configuration for the review pipeline
+
+scope:
+  # S01: Topic Scope Builder
+  min_scope_in_items: 3
+  max_scope_in_items: 12
+  max_primary_question_words: 50
+
+search:
+  # S03: Search Query Generator
+  min_expected_results: 20
+  max_expected_results: 5000
+  min_keywords_per_pico_element: 4
+
+retrieval:
+  # S04: Retrieval Runner
+  min_databases_successful: 2
+  min_total_raw_records: 10
+
+dedup:
+  # S05: Dedup & Screening Prep
+  title_similarity_threshold: 0.85
+  author_year_similarity_threshold: 0.6
+
+evidence:
+  # S10: Evidence Matrix Builder
+  min_study_cards: 5
+  min_relevance_scores: [1, 3, 4]  # must have at least 1 in each bracket
+  max_conflict_rate: 0.30
+
+narrative:
+  # S13: Narrative Spine Designer
+  min_thesis_points: 4
+  max_weak_point_ratio: 0.50
+
+qa:
+  # QA skills
+  q01_max_unresolved_cites: 3
+  q02_max_critical_findings: 0
+  q02_max_major_findings: 3
+  q04_max_word_count_deviation_pct: 50

@@ -1,0 +1,11 @@
+{
+  "skill_id": "S08",
+  "expected_outputs": [
+    "metadata_resolution_report.json",
+    "fixed_items.csv"
+  ],
+  "gate": "G2",
+  "qa_hooks": [
+    "Q01"
+  ]
+}

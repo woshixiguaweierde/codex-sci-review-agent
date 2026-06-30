@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q03",
+  "required_inputs": {
+    "screening_pack.csv": "<screening_pack.csv>",
+    "prisma_seed.json": "<prisma_seed.json>",
+    "search_plan.json": "<search_plan.json>"
+  }
+}

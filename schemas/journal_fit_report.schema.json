@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "candidate_journals", "recommended_journal"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "candidate_journals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "journal_name",
+          "scope_fit",
+          "article_type_fit",
+          "novelty_fit",
+          "format_risk",
+          "overall_score"
+        ],
+        "properties": {
+          "journal_name": { "type": "string" },
+          "issn": { "type": "string" },
+          "publisher": { "type": "string" },
+          "impact_factor": { "type": "number" },
+          "scope_fit": { "type": "number", "minimum": 0, "maximum": 10 },
+          "article_type_fit": { "type": "number", "minimum": 0, "maximum": 10 },
+          "novelty_fit": { "type": "number", "minimum": 0, "maximum": 10 },
+          "format_risk": { "type": "number", "minimum": 0, "maximum": 10 },
+          "overall_score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "notes": { "type": "string" },
+          "submission_url": { "type": "string" },
+          "author_guidelines_url": { "type": "string" }
+        }
+      }
+    },
+    "recommended_journal": { "type": "string" },
+    "runner_up": { "type": "string" },
+    "analysis_notes": { "type": "string" }
+  }
+}

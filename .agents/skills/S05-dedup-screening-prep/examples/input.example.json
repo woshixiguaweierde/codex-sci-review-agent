@@ -1,0 +1,7 @@
+{
+  "skill_id": "S05",
+  "required_inputs": {
+    "retrieval_manifest.json": "<retrieval_manifest.json>",
+    "raw_exports_": "<raw_exports/>"
+  }
+}

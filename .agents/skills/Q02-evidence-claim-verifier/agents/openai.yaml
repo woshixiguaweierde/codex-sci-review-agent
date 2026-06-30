@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q02 Evidence-Claim Verifier"
+  short_description: "检查核心论断能否回链到证据矩阵。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

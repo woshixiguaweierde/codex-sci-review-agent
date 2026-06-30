@@ -1,0 +1,7 @@
+interface:
+  display_name: "S10 Evidence Matrix Builder"
+  short_description: "从 study cards 提取结构化证据矩阵。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

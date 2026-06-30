@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "retrieval_date", "total_raw_hits", "export_files"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "retrieval_date": { "type": "string", "format": "date-time" },
+    "databases": { "type": "array", "minItems": 1, "items": { "type": "object" } },
+    "total_raw_hits": { "type": "integer", "minimum": 0 },
+    "export_files": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "notes": { "type": "string" }
+  }
+}

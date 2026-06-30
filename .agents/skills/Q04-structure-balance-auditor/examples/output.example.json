@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q04",
+  "expected_outputs": [
+    "qa_structure_balance.json"
+  ],
+  "gate": "NONE",
+  "qa_hooks": []
+}

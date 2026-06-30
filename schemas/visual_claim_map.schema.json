@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["visual_id", "claim"],
+    "properties": {
+      "visual_id": { "type": "string" },
+      "claim": { "type": "string" },
+      "source_ids": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

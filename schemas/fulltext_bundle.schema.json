@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "bundle_id",
+    "source_id",
+    "citation_key",
+    "title",
+    "source_type",
+    "parse_status",
+    "fallback_reason",
+    "provenance",
+    "identifiers",
+    "acquisition",
+    "text",
+    "sections",
+    "section_index",
+    "figure_table_index",
+    "parser_metadata",
+    "normalization_warnings",
+    "source_artifacts",
+    "fallback_chain",
+    "limitations"
+  ],
+  "properties": {
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "citation_key": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "source_type": {
+      "type": "string",
+      "enum": ["pdf", "pmc_html", "pmc_jats", "pmc_tgz", "abstract", "metadata_only", "unknown"]
+    },
+    "parse_status": { "type": "string" },
+    "fallback_reason": { "type": "string" },
+    "provenance": {
+      "type": "object",
+      "required": ["content_source", "source_url", "parser_name", "parser_version", "retrieved_via"],
+      "properties": {
+        "content_source": { "type": "string" },
+        "source_url": { "type": "string" },
+        "parser_name": { "type": "string" },
+        "parser_version": { "type": "string" },
+        "retrieved_via": { "type": "string" }
+      }
+    },
+    "identifiers": {
+      "type": "object",
+      "properties": {
+        "doi": { "type": "string" },
+        "pmid": { "type": "string" },
+        "pmcid": { "type": "string" }
+      }
+    },
+    "acquisition": {
+      "type": "object",
+      "required": ["source_type", "channel", "fulltext_status", "fulltext_verified"],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["pdf", "pmc_html", "pmc_jats", "pmc_tgz", "abstract", "metadata_only", "unknown"]
+        },
+        "channel": { "type": "string" },
+        "fulltext_status": {
+          "type": "string",
+          "enum": ["pdf_text_extracted", "pmc_html_text_extracted", "pmc_jats_text_extracted", "pmc_tgz_text_extracted", "zotero_pdf_text_extracted", "zotero_pdf_text_unavailable", "pdf_downloaded_text_unavailable", "abstract_only"]
+        },
+        "fulltext_verified": { "type": "boolean" },
+        "source_url": { "type": "string" },
+        "pdf_path": { "type": "string" },
+        "pmc_oa_status": { "type": "string" },
+        "pmc_oa_error_code": { "type": "string" },
+        "pmc_oa_license": { "type": "string" },
+        "pmc_oa_pdf_url": { "type": "string" },
+        "pmc_oa_tgz_url": { "type": "string" }
+      }
+    },
+    "text": {
+      "type": "object",
+      "required": ["text_path", "sha256", "char_count", "normalized_at", "canonical_text", "normalized_text"],
+      "properties": {
+        "text_path": { "type": "string" },
+        "sha256": { "type": "string", "minLength": 16 },
+        "char_count": { "type": "integer", "minimum": 0 },
+        "normalized_at": { "type": "string", "format": "date-time" },
+        "canonical_text": { "type": "string" },
+        "normalized_text": { "type": "string" }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["section_id", "section_type", "title", "text", "char_count"],
+        "properties": {
+          "section_id": { "type": "string", "minLength": 1 },
+          "section_type": {
+            "type": "string",
+            "enum": ["abstract", "introduction", "methods", "results", "discussion", "conclusion", "limitations", "figure_caption", "table_note", "fulltext", "unknown"]
+          },
+          "title": { "type": "string" },
+          "text": { "type": "string" },
+          "char_count": { "type": "integer", "minimum": 0 },
+          "word_count": { "type": "integer", "minimum": 0 },
+          "char_start": { "type": "integer", "minimum": 0 },
+          "char_end": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "section_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "section_type", "title", "char_start", "char_end"],
+        "properties": {
+          "section_id": { "type": "string" },
+          "section_type": { "type": "string" },
+          "title": { "type": "string" },
+          "char_start": { "type": "integer", "minimum": 0 },
+          "char_end": { "type": "integer", "minimum": 0 },
+          "word_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "figure_table_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "item_type", "label", "caption"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "item_type": { "type": "string", "enum": ["figure", "table"] },
+          "label": { "type": "string" },
+          "caption": { "type": "string" },
+          "mentioned_in_sections": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "parser_metadata": {
+      "type": "object",
+      "required": ["parser_name", "parser_version", "source_format", "parsed_at"],
+      "properties": {
+        "parser_name": { "type": "string" },
+        "parser_version": { "type": "string" },
+        "source_format": { "type": "string" },
+        "package_url": { "type": "string" },
+        "jats_path": { "type": "string" },
+        "parsed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "normalization_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_artifacts": {
+      "type": "object",
+      "properties": {
+        "study_card": { "type": "string" },
+        "reading_note": { "type": "string" },
+        "raw_text": { "type": "string" },
+        "pdf": { "type": "string" }
+      }
+    },
+    "fallback_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "status"],
+        "properties": {
+          "step": { "type": "string" },
+          "status": { "type": "string", "enum": ["success", "failed", "skipped"] },
+          "reason": { "type": "string" },
+          "source_url": { "type": "string" }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

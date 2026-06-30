@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "thesis_points"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "central_thesis": { "type": "string" },
+    "strategy": { "type": "string" },
+    "thesis_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["point_id", "stage", "claim", "strength"],
+        "properties": {
+          "point_id": { "type": "string" },
+          "stage": { "type": "string" },
+          "claim": { "type": "string" },
+          "supporting_sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "strength": {
+            "type": "string",
+            "enum": ["strong", "moderate", "weak", "unknown"]
+          },
+          "counterpoints": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "total_evidence_count": { "type": "integer" }
+  }
+}

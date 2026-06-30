@@ -1,0 +1,42 @@
+# Codex config and local state
+.codex/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Artifacts (versioned per run, not tracked in git)
+artifacts/run-*/
+orchestrator/checkpoint_manager/checkpoints/*
+!orchestrator/checkpoint_manager/checkpoints/checkpoint_index.json
+
+# User-facing generated deliverables; keep discoverable through outputs/INDEX.md
+submission_package_*/
+outputs/latest-*
+outputs/working-submission-folder
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Data (sensitive or large)
+data/cache/
+data/authorized_fulltext/*
+data/inputs/*
+data/zotero_exports/*
+!data/authorized_fulltext/.gitkeep
+!data/inputs/.gitkeep
+!data/cache/.gitkeep
+!data/zotero_exports/.gitkeep
+
+# Secrets
+.env
+*.secret
+configs/zotero_credentials.local.yaml
+configs/zotero_credentials.yaml

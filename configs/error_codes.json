@@ -1,0 +1,108 @@
+{
+  "_description": "Error Code Registry — 所有流水线错误码的统一定义",
+
+  "codes": {
+    "E-RUN-001": {
+      "category": "runtime",
+      "severity": "critical",
+      "title": "Run directory creation failed",
+      "recommended_action": "Check filesystem permissions and disk space"
+    },
+    "E-RUN-002": {
+      "category": "runtime",
+      "severity": "critical",
+      "title": "Unknown skill id",
+      "recommended_action": "Verify skill_id is in skills_manifest.json; check typos"
+    },
+
+    "E-STAGE-001": {
+      "category": "stage",
+      "severity": "major",
+      "title": "Invalid stage transition",
+      "recommended_action": "Check state machine transitions and current state"
+    },
+
+    "E-SCHEMA-001": {
+      "category": "schema",
+      "severity": "major",
+      "title": "Artifact schema validation failed",
+      "recommended_action": "Repair output and retry once; escalate if same field fails twice"
+    },
+
+    "E-ARTIFACT-001": {
+      "category": "artifact",
+      "severity": "major",
+      "title": "Artifact not found",
+      "recommended_action": "Check if upstream skill ran successfully; verify artifact path"
+    },
+    "E-ARTIFACT-002": {
+      "category": "artifact",
+      "severity": "major",
+      "title": "Checksum mismatch",
+      "recommended_action": "Artifact may be corrupted — regenerate from source"
+    },
+
+    "E-SKILL-001": {
+      "category": "skill",
+      "severity": "critical",
+      "title": "Adapter execution failed",
+      "recommended_action": "Check adapter code; fallback to stub if adapter unavailable"
+    },
+
+    "E-QA-001": {
+      "category": "qa",
+      "severity": "major",
+      "title": "QA check failed with blocking result",
+      "recommended_action": "Review QA findings; fix underlying artifact; re-run skill"
+    },
+
+    "E-CITATION-001": {
+      "category": "citation",
+      "severity": "critical",
+      "title": "Citation integrity violation",
+      "recommended_action": "Resolve all unresolved citations; re-run S20 and Q01"
+    },
+
+    "E-EVIDENCE-001": {
+      "category": "evidence",
+      "severity": "critical",
+      "title": "Evidence-claim mismatch",
+      "recommended_action": "Verify each claim against evidence_matrix; add or correct citations"
+    },
+
+    "E-SCREENING-001": {
+      "category": "screening",
+      "severity": "major",
+      "title": "Screening consistency violation",
+      "recommended_action": "Reconcile PRISMA counts; verify dedup logic"
+    },
+
+    "E-STRUCTURE-001": {
+      "category": "structure",
+      "severity": "major",
+      "title": "Section structure imbalance",
+      "recommended_action": "Adjust outline; rebalance section word counts"
+    },
+
+    "E-VISUAL-001": {
+      "category": "visual",
+      "severity": "major",
+      "title": "Figure/table consistency discrepancy",
+      "recommended_action": "Reconcile figure references in text with planned figures"
+    },
+
+    "E-JOURNAL-001": {
+      "category": "journal",
+      "severity": "major",
+      "title": "Journal compliance gap",
+      "recommended_action": "Fix format issues; re-run S22 and Q06"
+    },
+
+    "E-ZOTERO-001": {
+      "category": "zotero",
+      "severity": "major",
+      "title": "Zotero sync failed",
+      "recommended_action": "Check Zotero API connection; fallback to offline RIS import"
+    }
+  }
+}

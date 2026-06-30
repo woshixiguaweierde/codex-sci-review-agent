@@ -1,0 +1,11 @@
+{
+  "skill_id": "S07",
+  "expected_outputs": [
+    "zotero_sync_report.json",
+    "collection_map.yaml"
+  ],
+  "gate": "G2",
+  "qa_hooks": [
+    "Q01"
+  ]
+}

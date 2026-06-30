@@ -1,0 +1,8 @@
+{
+  "skill_id": "S23",
+  "required_inputs": {
+    "title": "<title>",
+    "abstract": "<abstract>",
+    "journal_fit_report.json": "<journal_fit_report.json>"
+  }
+}

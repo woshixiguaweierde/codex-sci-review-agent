@@ -1,0 +1,7 @@
+interface:
+  display_name: "S21 Journal Matcher"
+  short_description: "匹配目标期刊并输出多维 fit 报告。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

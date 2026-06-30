@@ -1,0 +1,12 @@
+{
+  "skill_id": "S26",
+  "expected_outputs": [
+    "revision_diff_report.md",
+    "changed_claims.json"
+  ],
+  "gate": "G4",
+  "qa_hooks": [
+    "Q01",
+    "Q02"
+  ]
+}

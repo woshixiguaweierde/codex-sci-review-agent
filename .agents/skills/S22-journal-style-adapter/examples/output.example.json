@@ -1,0 +1,10 @@
+{
+  "skill_id": "S22",
+  "expected_outputs": [
+    "manuscript_journalized.md"
+  ],
+  "gate": "G4",
+  "qa_hooks": [
+    "Q06"
+  ]
+}

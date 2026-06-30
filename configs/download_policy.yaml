@@ -1,0 +1,149 @@
+# PDF Download Policy — 批量文献下载的完整策略配置
+
+# 渠道配置（按优先级排序——下载器从上到下依次尝试，直到成功）
+channels:
+  - name: authorized_fulltext
+    priority: 1
+    enabled: true
+    description: "Authorized local full text — PDFs the user already obtained through institutional or publisher access"
+    requires_auth: true
+    note: "Set CODEX_REVIEW_AUTHORIZED_PDF_DIR or authorized_fulltext.pdf_directory; this does not bypass access controls."
+
+  - name: authorized_session
+    priority: 2
+    enabled: true
+    description: "Authorized publisher/institution session — use a user-provided cookie file to fetch PDFs available to that session"
+    requires_auth: true
+    note: "Set CODEX_REVIEW_AUTHORIZED_COOKIE_FILE or authorized_session.cookie_file; do not commit cookies."
+
+  - name: unpaywall
+    priority: 3
+    enabled: true
+    description: "Unpaywall REST API — 查询 5000万+ 论文的 OA 状态，返回最佳 PDF URL"
+    rate_limit_rps: 5
+    requires_auth: false
+    note: "免费，每天 100k 请求无需 API key"
+
+  - name: pmc
+    priority: 4
+    enabled: true
+    description: "PubMed Central Open Access Subset — NIH 强制 OA 的 300万+ 篇全文"
+    rate_limit_rps: 1
+    requires_auth: false
+    note: "通过 PMID → PMCID 映射 + 直接 PDF URL 下载"
+
+  - name: proxy
+    priority: 5
+    enabled: false
+    description: "机构代理 — EZProxy / OpenAthens 代理访问订阅期刊"
+    rate_limit_rps: 2
+    requires_auth: true
+    note: "需要配置 proxy_base_url（如 https://login.proxy.library.university.edu）"
+
+  - name: zotero_find_pdf
+    priority: 6
+    enabled: false
+    description: "Zotero Find Available PDF — 结合 Unpaywall + Google Scholar + 开放仓储"
+    rate_limit_rps: 0.5
+    requires_auth: false
+    note: "需要 Zotero 客户端运行中；通过 Web API 触发"
+
+  - name: manual
+    priority: 7
+    enabled: true
+    description: "人工获取 — 生成下载失败列表，供用户自行处理"
+    requires_auth: false
+    note: "兜底通道，不自动下载"
+
+# 并发与速率控制
+concurrency:
+  max_concurrent_downloads: 5
+  max_concurrent_unpaywall_requests: 8
+  request_timeout_seconds: 30
+  retry_attempts: 2
+  retry_backoff_seconds: [1, 4]
+  user_agent: "CodexReviewAgent/2.0 (mailto:codex-review@agent.local)"
+
+# 下载目录
+storage:
+  pdf_directory: "data/cache/downloaded_pdfs"
+  naming_pattern: "{doi_hash12}_{doi_safe}.pdf"
+  max_total_size_gb: 20
+  keep_failed_log: true
+  failed_log_path: "data/cache/failed_downloads.csv"
+
+# PDF 验证
+validation:
+  check_magic_bytes: true           # 检查前 5 字节是否为 %PDF-
+  min_file_size_bytes: 4096         # 拒绝小于 4KB 的假 PDF
+  max_file_size_mb: 100             # 拒绝超大文件
+  verify_text_extractable: false    # 不强制要求文本可提取（部分老 PDF 是扫描版）
+
+# 机构代理配置 — 多机构、多渠道
+
+authorized_fulltext:
+  pdf_directory: "data/authorized_fulltext"
+  filename_hints:
+    - "DOI hash prefix produced by this downloader"
+    - "normalized DOI, PMID, source_id, or title words in the filename"
+  rule: "Only place PDFs here when you or your institution have authorized access."
+
+authorized_session:
+  cookie_file: "data/cache/authorized_session.cookies.json"
+  accepted_formats:
+    - '{"cookies":{"name":"value"}}'
+    - '[{"name":"name","value":"value","domain":"publisher.com"}]'
+    - "Netscape cookies.txt"
+    - "name=value lines"
+  rule: "Only use cookies explicitly exported from a session you are authorized to use."
+
+# 渠道优先级（按顺序尝试）
+channel_priority:
+  - authorized_fulltext # ① 用户已授权获取的本地 PDF
+  - authorized_session  # ② 用户显式提供的授权 cookie
+  - unpaywall           # ③ Unpaywall OA — 免费，自动
+  - pmc                 # ④ PubMed Central — 免费，自动
+  - proxy               # ⑤ 已授权机构代理 — 需用户自行配置
+  - zotero              # ⑥ Zotero Find PDF
+  - manual              # ⑦ 兜底：生成失败列表
+
+proxies:
+  example_ezproxy:
+    name: "Example University Library"
+    enabled: false
+    type: "ezproxy"
+    base_url: "https://login.proxy.example.edu/"
+    auth_required: true
+    username_env: "INSTITUTION_USERNAME"
+    password_env: "INSTITUTION_PASSWORD"
+    cookie_file: "data/cache/example_ezproxy_cookies.json"
+    note: "Copy this block to an ignored local config and replace the URL/env names for your institution."
+
+  example_publisher_session:
+    name: "Example Publisher Session"
+    enabled: false
+    type: "federated_login"
+    description: "Publisher or institutional single sign-on session explicitly authorized by the user."
+    method: "browser_manual_login"
+    target_publishers:
+      - name: "Example Publisher"
+        login_url: "https://publisher.example.com/"
+        access_steps:
+          - "1. Open the publisher site in your browser."
+          - "2. Choose institutional sign-in or your library proxy entry."
+          - "3. Complete login with an account you are authorized to use."
+          - "4. Export cookies only when permitted by your institution and publisher."
+        cookie_domain: [".publisher.example.com"]
+    cookie_file: "data/cache/example_publisher_cookies.json"
+    username_env: "INSTITUTION_USERNAME"
+    password_env: "INSTITUTION_PASSWORD"
+    note: >
+      This is a template for authorized access only. Do not commit real cookies,
+      usernames, passwords, or institution-specific endpoints.
+
+# 报告
+reporting:
+  generate_summary: true
+  summary_format: "md"              # md | json
+  log_downloads_to_artifact: true   # 将下载清单注册为 artifact
+  artifact_name: "pdf_download_manifest.json"

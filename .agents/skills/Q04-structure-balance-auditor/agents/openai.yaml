@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q04 Structure Balance Auditor"
+  short_description: "检查范围、章节树与篇幅结构平衡性。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

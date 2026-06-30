@@ -1,0 +1,27 @@
+{
+  "_description": "Artifact Registry Rules — 产物注册表的行为配置",
+
+  "registry_root": "artifacts",
+  "artifact_id_pattern": "{run_id}::{stage}::{producer}::{basename}::v{version}",
+
+  "stages": {
+    "stage-1": {"label": "项目与检索", "label_en": "Scoping & Search"},
+    "stage-2": {"label": "文献与证据", "label_en": "Literature & Evidence"},
+    "stage-3": {"label": "框架与写作", "label_en": "Structure & Writing"},
+    "stage-4": {"label": "投稿与返修", "label_en": "Submission & Revision"},
+    "qa": {"label": "质量保证", "label_en": "Quality Assurance"}
+  },
+
+  "rules": {
+    "forbid_repo_root_outputs": true,
+    "require_checksum_for_files": true,
+    "supersede_previous_same_path": true,
+    "allow_multiple_versions": true
+  },
+
+  "registration": {
+    "default_status": "current",
+    "supersede_on_new_version": true,
+    "max_versions_retained": 5
+  }
+}

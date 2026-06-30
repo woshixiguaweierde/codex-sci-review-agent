@@ -1,0 +1,7 @@
+interface:
+  display_name: "S24 Submission Package Builder"
+  short_description: "组装投稿包并输出提交清单。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

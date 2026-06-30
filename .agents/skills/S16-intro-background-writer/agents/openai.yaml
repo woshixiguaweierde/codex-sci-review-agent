@@ -1,0 +1,7 @@
+interface:
+  display_name: "S16 Intro Background Writer"
+  short_description: "撰写引言与背景章节。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

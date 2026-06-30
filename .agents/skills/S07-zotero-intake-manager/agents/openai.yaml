@@ -1,0 +1,7 @@
+interface:
+  display_name: "S07 Zotero Intake Manager"
+  short_description: "把检索结果导入 Zotero，建立 collections 与附件映射。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

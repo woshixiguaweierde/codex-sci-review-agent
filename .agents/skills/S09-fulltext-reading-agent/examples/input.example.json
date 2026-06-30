@@ -1,0 +1,8 @@
+{
+  "skill_id": "S09",
+  "required_inputs": {
+    "pdfs_": "<pdfs/>",
+    "benchmark_reviews.csv": "<benchmark_reviews.csv>",
+    "project_brief.json": "<project_brief.json>"
+  }
+}

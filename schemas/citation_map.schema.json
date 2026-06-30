@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["manuscript_id", "citation_map"],
+  "properties": {
+    "manuscript_id": { "type": "string" },
+    "citation_map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["anchor_id", "source_id", "bib_key", "status"],
+        "properties": {
+          "anchor_id": { "type": "string", "description": "In-text citation key, e.g. Smith_2023" },
+          "source_id": { "type": "string", "description": "evidence_matrix source_id, e.g. doi:10.xxx or pmid:12345" },
+          "bib_key": { "type": "string", "description": "Key in references.bib" },
+          "status": { "type": "string", "enum": ["resolved", "unresolved", "ambiguous"] },
+          "title": { "type": "string" },
+          "first_author": { "type": "string" },
+          "year": { "type": "string" },
+          "doi": { "type": "string" },
+          "evidence_unit_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of anchor_ids that could not be resolved"
+    },
+    "generated_at": { "type": "string", "format": "date-time" }
+  }
+}

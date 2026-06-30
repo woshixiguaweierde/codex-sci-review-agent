@@ -1,0 +1,11 @@
+{
+  "skill_id": "S12",
+  "expected_outputs": [
+    "consensus_map.md",
+    "conflict_clusters.json"
+  ],
+  "gate": "G2",
+  "qa_hooks": [
+    "Q02"
+  ]
+}

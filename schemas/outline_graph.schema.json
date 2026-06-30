@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["title", "nodes", "edges"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "section_type", "objective"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "section_type": {
+            "type": "string",
+            "enum": ["introduction", "background", "mechanism", "theme", "translation", "discussion", "limitations", "conclusion", "methods"]
+          },
+          "objective": { "type": "string", "minLength": 1 },
+          "must_answer": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "estimated_word_count": { "type": "integer" },
+          "key_references": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "parent_id": { "type": "string" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "relation"],
+        "properties": {
+          "from": { "type": "string", "minLength": 1 },
+          "to": { "type": "string", "minLength": 1 },
+          "relation": {
+            "type": "string",
+            "enum": ["precedes", "supports", "contrasts", "extends", "summarizes"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "skill_id": "S05",
+  "expected_outputs": [
+    "master_records.csv",
+    "screening_pack.csv",
+    "prisma_seed.json"
+  ],
+  "gate": "G1",
+  "qa_hooks": [
+    "Q03"
+  ]
+}

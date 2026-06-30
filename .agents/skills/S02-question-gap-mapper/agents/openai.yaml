@@ -1,0 +1,7 @@
+interface:
+  display_name: "S02 Question Gap Mapper"
+  short_description: "识别候选综述问题与研究空白，形成问题池。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

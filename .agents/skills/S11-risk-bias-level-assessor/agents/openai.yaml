@@ -1,0 +1,7 @@
+interface:
+  display_name: "S11 Risk/Bias Level Assessor"
+  short_description: "评估偏倚风险与证据等级。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

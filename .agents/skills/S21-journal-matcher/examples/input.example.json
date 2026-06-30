@@ -1,0 +1,8 @@
+{
+  "skill_id": "S21",
+  "required_inputs": {
+    "manuscript_full.md": "<manuscript_full.md>",
+    "abstract": "<abstract>",
+    "keywords": "<keywords>"
+  }
+}

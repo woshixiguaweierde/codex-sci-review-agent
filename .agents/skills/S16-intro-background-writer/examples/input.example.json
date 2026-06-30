@@ -1,0 +1,8 @@
+{
+  "skill_id": "S16",
+  "required_inputs": {
+    "outline.md": "<outline.md>",
+    "benchmark_reviews.csv": "<benchmark_reviews.csv>",
+    "evidence_matrix.json": "<evidence_matrix.json>"
+  }
+}

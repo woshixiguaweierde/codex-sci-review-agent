@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q05 Figure/Table Consistency Checker"
+  short_description: "检查图表计划、图题表题与正文引用的一致性。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

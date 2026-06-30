@@ -1,0 +1,8 @@
+{
+  "skill_id": "S13",
+  "required_inputs": {
+    "evidence_matrix.json": "<evidence_matrix.json>",
+    "consensus_map.md": "<consensus_map.md>",
+    "benchmark_notes.md": "<benchmark_notes.md>"
+  }
+}

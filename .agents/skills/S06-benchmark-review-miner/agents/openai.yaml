@@ -1,0 +1,7 @@
+interface:
+  display_name: "S06 Benchmark Review Miner"
+  short_description: "建立对标综述库，学习写作逻辑与范围边界。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

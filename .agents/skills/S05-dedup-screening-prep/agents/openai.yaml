@@ -1,0 +1,7 @@
+interface:
+  display_name: "S05 Dedup & Screening Prep"
+  short_description: "完成去重、标准化与初筛包生成。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

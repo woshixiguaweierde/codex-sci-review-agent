@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q01 Citation Integrity Checker"
+  short_description: "检查文中引文锚点、文后条目、citation_map 一致性。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

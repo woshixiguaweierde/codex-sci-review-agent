@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "review_round", "rebuttal_date", "rebuttal_matrix"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "manuscript_id": { "type": "string" },
+    "review_round": { "type": "integer" },
+    "rebuttal_date": { "type": "string", "format": "date-time" },
+    "rebuttal_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reviewer_id", "comment_id", "original_comment", "response", "change_made", "location"],
+        "properties": {
+          "reviewer_id": { "type": "string" },
+          "comment_id": { "type": "string" },
+          "original_comment": { "type": "string" },
+          "comment_category": {
+            "type": "string",
+            "enum": ["major", "minor", "editorial", "clarification"]
+          },
+          "response": { "type": "string" },
+          "change_made": { "type": "string" },
+          "location": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["resolved", "partial", "disagree", "pending"]
+          }
+        }
+      }
+    }
+  }
+}

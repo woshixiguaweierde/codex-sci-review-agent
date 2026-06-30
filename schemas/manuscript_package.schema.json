@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "assembly_date", "sections_included", "manifest"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "assembly_date": { "type": "string", "format": "date-time" },
+    "title": { "type": "string" },
+    "sections_included": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "title", "file"],
+        "properties": {
+          "section_id": { "type": "string" },
+          "title": { "type": "string" },
+          "file": { "type": "string" },
+          "word_count": { "type": "integer" }
+        }
+      }
+    },
+    "total_word_count": { "type": "integer" },
+    "citation_count": { "type": "integer" },
+    "figure_count": { "type": "integer" },
+    "table_count": { "type": "integer" },
+    "manifest": { "type": "object" }
+  }
+}

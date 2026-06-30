@@ -1,0 +1,12 @@
+{
+  "skill_id": "S13",
+  "expected_outputs": [
+    "narrative_spine.md",
+    "thesis_map.json"
+  ],
+  "gate": "G3",
+  "qa_hooks": [
+    "Q02",
+    "Q04"
+  ]
+}

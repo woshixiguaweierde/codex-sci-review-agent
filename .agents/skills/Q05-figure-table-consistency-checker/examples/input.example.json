@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q05",
+  "required_inputs": {
+    "figure_table_plan.xlsx": "<figure_table_plan.xlsx>",
+    "visual_claim_map.json": "<visual_claim_map.json>",
+    "manuscript_text": "<manuscript_text>"
+  }
+}

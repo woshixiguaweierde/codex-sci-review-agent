@@ -1,0 +1,8 @@
+{
+  "skill_id": "S22",
+  "required_inputs": {
+    "manuscript_full.md": "<manuscript_full.md>",
+    "journal_fit_report.json": "<journal_fit_report.json>",
+    "target_journal_profile": "<target_journal_profile>"
+  }
+}

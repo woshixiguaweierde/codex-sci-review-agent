@@ -1,0 +1,11 @@
+{
+  "skill_id": "S03",
+  "expected_outputs": [
+    "search_plan.json",
+    "db_queries/"
+  ],
+  "gate": "G1",
+  "qa_hooks": [
+    "Q03"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "skill_id": "S10",
+  "expected_outputs": [
+    "evidence_matrix.csv",
+    "evidence_matrix.json"
+  ],
+  "gate": "G2",
+  "qa_hooks": [
+    "Q02"
+  ]
+}

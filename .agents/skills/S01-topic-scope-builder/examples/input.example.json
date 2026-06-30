@@ -1,0 +1,7 @@
+{
+  "skill_id": "S01",
+  "required_inputs": {
+    "user_goal": "<user_goal>",
+    "domain_constraints": "<domain_constraints>"
+  }
+}

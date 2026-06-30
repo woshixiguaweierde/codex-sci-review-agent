@@ -1,0 +1,7 @@
+interface:
+  display_name: "S17 Mechanism Theme Writer"
+  short_description: "撰写机制与核心主题章节。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

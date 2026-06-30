@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "submission_date", "target_journal", "contents"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "submission_date": { "type": "string", "format": "date-time" },
+    "target_journal": { "type": "string" },
+    "manuscript_id": { "type": "string" },
+    "contents": {
+      "type": "object",
+      "properties": {
+        "main_manuscript": { "type": "string" },
+        "cover_letter": { "type": "string" },
+        "figures": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tables": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supplementary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "data_availability": { "type": "string" },
+        "conflict_of_interest": { "type": "string" },
+        "author_contributions": { "type": "string" }
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": { "type": "string" },
+          "status": { "type": "string", "enum": ["done", "missing", "na"] }
+        }
+      }
+    }
+  }
+}

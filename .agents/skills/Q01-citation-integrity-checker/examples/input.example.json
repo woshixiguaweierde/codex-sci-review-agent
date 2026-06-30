@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q01",
+  "required_inputs": {
+    "citation_map.json": "<citation_map.json>",
+    "references.bib": "<references.bib>",
+    "manuscript_text": "<manuscript_text>"
+  }
+}

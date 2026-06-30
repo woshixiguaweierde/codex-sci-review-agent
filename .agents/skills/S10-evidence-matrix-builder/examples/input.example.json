@@ -1,0 +1,7 @@
+{
+  "skill_id": "S10",
+  "required_inputs": {
+    "study_cards_": "<study_cards/>",
+    "project_brief.json": "<project_brief.json>"
+  }
+}

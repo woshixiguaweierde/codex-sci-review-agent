@@ -1,0 +1,7 @@
+{
+  "skill_id": "S07",
+  "required_inputs": {
+    "master_records.csv": "<master_records.csv>",
+    "ris_or_bib_exports": "<ris_or_bib_exports>"
+  }
+}

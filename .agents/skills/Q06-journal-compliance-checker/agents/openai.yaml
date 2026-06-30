@@ -1,0 +1,7 @@
+interface:
+  display_name: "Q06 Journal Compliance Checker"
+  short_description: "检查期刊格式、字数、摘要结构、材料齐套性。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: true

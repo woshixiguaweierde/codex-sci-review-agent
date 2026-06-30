@@ -1,0 +1,8 @@
+{
+  "skill_id": "Q04",
+  "required_inputs": {
+    "project_brief.json": "<project_brief.json>",
+    "outline_graph.json": "<outline_graph.json>",
+    "outline.md": "<outline.md>"
+  }
+}

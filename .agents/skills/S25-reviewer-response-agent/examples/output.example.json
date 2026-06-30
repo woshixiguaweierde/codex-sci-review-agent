@@ -1,0 +1,12 @@
+{
+  "skill_id": "S25",
+  "expected_outputs": [
+    "response_letter.md",
+    "rebuttal_matrix.csv"
+  ],
+  "gate": "G4",
+  "qa_hooks": [
+    "Q02",
+    "Q06"
+  ]
+}

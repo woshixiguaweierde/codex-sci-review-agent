@@ -1,0 +1,6 @@
+{
+  "skill_id": "S11",
+  "required_inputs": {
+    "evidence_matrix.json": "<evidence_matrix.json>"
+  }
+}

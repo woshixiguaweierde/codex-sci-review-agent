@@ -1,0 +1,8 @@
+httpx>=0.28,<0.29
+jsonschema>=4.26,<5
+lxml>=6.0,<7
+python-docx>=1.2,<2
+PyYAML>=6.0,<7
+pytest>=8.0,<9
+pypdf>=5.0,<7
+socksio>=1.0,<2

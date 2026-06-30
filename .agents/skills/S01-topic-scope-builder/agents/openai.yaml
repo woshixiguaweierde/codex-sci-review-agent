@@ -1,0 +1,7 @@
+interface:
+  display_name: "S01 Topic Scope Builder"
+  short_description: "将研究方向压缩为可检索、可综述、可审题的问题空间。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

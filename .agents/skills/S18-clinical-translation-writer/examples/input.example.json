@@ -1,0 +1,7 @@
+{
+  "skill_id": "S18",
+  "required_inputs": {
+    "outline_graph.json": "<outline_graph.json>",
+    "evidence_matrix.json": "<evidence_matrix.json>"
+  }
+}

@@ -1,0 +1,87 @@
+journal_sources:
+  - name: scimago
+    url: https://www.scimagojr.com/
+    type: ranking
+
+  - name: journal_citation_reports
+    url: https://jcr.clarivate.com/
+    type: impact_factor
+
+  - name: pubmed_journal_list
+    url: https://www.ncbi.nlm.nih.gov/nlmcatalog/journals/
+    type: index
+
+  - name: doaj
+    url: https://doaj.org/
+    type: open_access
+
+match_weights:
+  scope_fit: 0.30
+  article_type_fit: 0.25
+  novelty_fit: 0.15
+  format_risk: 0.10
+  impact_alignment: 0.10
+  open_access_preference: 0.10
+
+thresholds:
+  recommend_min_score: 7.0
+  runner_up_min_score: 6.0
+  warn_if_format_risk_above: 7.0
+
+# === CSL 引用样式映射 ===
+# 每个目标期刊对应 Zotero Citation Style Language (CSL) 样式
+# CSL 样式仓库: https://www.zotero.org/styles/
+# 仓库包含 10000+ 种期刊的正式引用格式
+csl_styles:
+  Nature Reviews Cardiology:
+    csl_id: "nature"
+    style: "numbered"
+    citation_format: "[n]"
+  Nature Reviews Molecular Cell Biology:
+    csl_id: "nature"
+    style: "numbered"
+    citation_format: "[n]"
+  Nature Communications:
+    csl_id: "nature-communications"
+    style: "numbered"
+    citation_format: "[n]"
+  Science Translational Medicine:
+    csl_id: "science"
+    style: "numbered"
+    citation_format: "(n)"
+  Cell Metabolism:
+    csl_id: "cell-metabolism"
+    style: "numbered"
+    citation_format: "[n]"
+  Circulation Research:
+    csl_id: "circulation-research"
+    style: "numbered"
+    citation_format: "[n]"
+  Circulation:
+    csl_id: "circulation"
+    style: "numbered"
+    citation_format: "[n]"
+  Arteriosclerosis, Thrombosis, and Vascular Biology:
+    csl_id: "arteriosclerosis-thrombosis-and-vascular-biology"
+    style: "numbered"
+    citation_format: "[n]"
+  Cardiovascular Research:
+    csl_id: "cardiovascular-research"
+    style: "numbered"
+    citation_format: "[n]"
+  Journal of Molecular and Cellular Cardiology:
+    csl_id: "vancouver"
+    style: "numbered"
+    citation_format: "[n]"
+  Atherosclerosis:
+    csl_id: "vancouver"
+    style: "numbered"
+    citation_format: "[n]"
+  eLife:
+    csl_id: "elife"
+    style: "numbered"
+    citation_format: "[n]"
+  Trends in Molecular Medicine:
+    csl_id: "vancouver"
+    style: "numbered"
+    citation_format: "[n]"

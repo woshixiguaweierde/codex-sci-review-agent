@@ -1,0 +1,30 @@
+{
+  "_description": "Retry Policies — 定义各 Gate 和各 QA 的重试策略",
+
+  "default": {
+    "max_attempts": 2,
+    "after_exhaustion_action": "manual_review"
+  },
+
+  "gates": {
+    "GATE_1": {"retry_allowed": false, "note": "选题审题不重试 — 必须人工审核后重新准备"},
+    "GATE_2": {"retry_allowed": false, "note": "证据质量不重试 — 必须补充文献或修正精读"},
+    "GATE_3": {"retry_allowed": false, "note": "大纲结构不重试 — 必须调整叙事后重新生成"},
+    "GATE_4": {"retry_allowed": false, "note": "投稿包不重试 — 必须修复合规问题后重打包"}
+  },
+
+  "qa": {
+    "Q01": {"max_attempts": 1, "after_exhaustion_action": "block", "note": "引文错误直接阻塞"},
+    "Q02": {"max_attempts": 1, "after_exhaustion_action": "block", "note": "证据幻觉直接阻塞"},
+    "Q03": {"max_attempts": 1, "after_exhaustion_action": "block", "note": "筛选不一致直接阻塞"},
+    "Q04": {"max_attempts": 1, "after_exhaustion_action": "manual_review", "note": "结构失衡可由人工判断是否放行"},
+    "Q05": {"max_attempts": 1, "after_exhaustion_action": "manual_review", "note": "图表不一致可由人工修正"},
+    "Q06": {"max_attempts": 1, "after_exhaustion_action": "block", "note": "期刊不合规直接阻塞 — desk reject风险"}
+  },
+
+  "retry_intervals_seconds": {
+    "business_skill": 0,
+    "qa_skill": 0,
+    "note": "技能是确定性的 — 不等待，直接返回结果"
+  }
+}

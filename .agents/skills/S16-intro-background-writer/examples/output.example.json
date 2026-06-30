@@ -1,0 +1,11 @@
+{
+  "skill_id": "S16",
+  "expected_outputs": [
+    "01_introduction.md"
+  ],
+  "gate": "G3",
+  "qa_hooks": [
+    "Q02",
+    "Q04"
+  ]
+}

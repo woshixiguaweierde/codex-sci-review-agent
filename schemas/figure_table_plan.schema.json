@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["project_id", "figure_id", "figure_type", "title", "data_sources", "description", "section_belonging"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "figure_id": { "type": "string" },
+    "figure_type": {
+      "type": "string",
+      "enum": ["mechanism_diagram", "flow_chart", "bar_plot", "scatter_plot", "heatmap", "network_graph", "prisma_flowchart", "timeline", "forest_plot", "table", "infographic"]
+    },
+    "title": { "type": "string" },
+    "caption": { "type": "string" },
+    "data_sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "description": { "type": "string" },
+    "section_belonging": { "type": "string" },
+    "claim_supported": { "type": "string" },
+    "export_format": { "type": "string" },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    }
+  }
+}

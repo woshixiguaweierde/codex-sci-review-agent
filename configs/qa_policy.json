@@ -1,0 +1,39 @@
+{
+  "_description": "QA Enforcement Policy — 定义 QA 检查何时触发、如何判定阻塞、状态/严重度规则",
+
+  "status_levels": ["pass", "warn", "fail"],
+  "severity_levels": ["info", "minor", "major", "critical"],
+
+  "default_blocking_rules": {
+    "block_on_status": ["fail"],
+    "block_on_severity": ["critical"],
+    "block_on_missing_required_qa": true
+  },
+
+  "skill_qa_bindings": [
+    {"skill": "S05", "required_qa": ["Q03"], "gate_blocking": true},
+    {"skill": "S07", "required_qa": ["Q01"], "gate_blocking": false},
+    {"skill": "S10", "required_qa": ["Q02"], "gate_blocking": true},
+    {"skill": "S13", "required_qa": ["Q04"], "gate_blocking": false},
+    {"skill": "S14", "required_qa": ["Q04"], "gate_blocking": true},
+    {"skill": "S15", "required_qa": ["Q05"], "gate_blocking": false},
+    {"skill": "S20", "required_qa": ["Q01", "Q02"], "gate_blocking": true},
+    {"skill": "S21", "required_qa": ["Q06"], "gate_blocking": false},
+    {"skill": "S22", "required_qa": ["Q06"], "gate_blocking": true},
+    {"skill": "S24", "required_qa": ["Q01", "Q06"], "gate_blocking": true},
+    {"skill": "S25", "required_qa": ["Q02", "Q06"], "gate_blocking": false},
+    {"skill": "S27", "required_qa": ["Q01", "Q06"], "gate_blocking": true}
+  ],
+
+  "stage_gate_qa_requirements": [
+    {"gate": "GATE_1", "required_qa": ["Q03"]},
+    {"gate": "GATE_2", "required_qa": ["Q01", "Q02", "Q03"]},
+    {"gate": "GATE_3", "required_qa": ["Q01", "Q02", "Q04", "Q05"]},
+    {"gate": "GATE_4", "required_qa": ["Q01", "Q02", "Q06"]}
+  ],
+
+  "notes": {
+    "gate_blocking": "If true, QA failure at this skill blocks the upcoming gate. If false, QA is advisory only.",
+    "required_qa": "List of QA skill IDs that MUST run after this skill completes."
+  }
+}

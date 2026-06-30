@@ -1,0 +1,7 @@
+interface:
+  display_name: "S26 Revision Diff Mapper"
+  short_description: "建立 old/new manuscript 差异映射。"
+  brand_color: "#3B82F6"
+
+policy:
+  allow_implicit_invocation: false

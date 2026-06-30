@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["manuscript_id", "generated_at", "claims", "summary"],
+  "properties": {
+    "manuscript_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "text",
+          "citation_key",
+          "source_id",
+          "evidence_matrix_row_id",
+          "evidence_unit_ids",
+          "claim_type",
+          "claim_strength",
+          "certainty_level",
+          "required_evidence_profile",
+          "grounding_status"
+        ],
+        "properties": {
+          "claim_id": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "citation_key": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "minLength": 1 },
+          "evidence_matrix_row_id": { "type": "string", "minLength": 1 },
+          "evidence_unit_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": ["background", "qualitative", "quantitative", "mechanistic", "causal", "clinical_translation"]
+          },
+          "claim_strength": {
+            "type": "string",
+            "enum": ["background", "association", "mechanistic", "causal", "clinical_translation"]
+          },
+          "certainty_level": { "type": "string", "enum": ["low", "moderate", "high"] },
+          "required_evidence_profile": {
+            "type": "object",
+            "required": ["min_evidence_level", "requires_quantitative_payload", "allowed_section_types"],
+            "properties": {
+              "min_evidence_level": { "type": "string", "enum": ["metadata", "abstract", "fulltext"] },
+              "requires_quantitative_payload": { "type": "boolean" },
+              "allowed_section_types": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          },
+          "grounding_status": {
+            "type": "string",
+            "enum": ["grounded", "needs_human_verification", "abstract_only", "unsupported"]
+          },
+          "citation_anchor_present": { "type": "boolean" },
+          "evidence_level": { "type": "string", "enum": ["fulltext", "abstract", "metadata"] },
+          "quantitative_payload": {
+            "type": "object",
+            "properties": {
+              "has_quantitative_data": { "type": "boolean" },
+              "measurements": { "type": "array" },
+              "statistics_text": { "type": "string" },
+              "sample_size": { "type": "integer", "minimum": 0 },
+              "group_count": { "type": "integer", "minimum": 0 },
+              "dose_or_concentration": { "type": "string" },
+              "timepoint_or_duration": { "type": "string" },
+              "comparator": { "type": "string" },
+              "endpoint_name": { "type": "string" },
+              "effect_direction": { "type": "string" },
+              "effect_magnitude": { "type": "number" },
+              "statistical_marker": { "type": "string" }
+            }
+          },
+          "notes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["claim_count", "grounded_count", "unsupported_count"],
+      "properties": {
+        "claim_count": { "type": "integer", "minimum": 0 },
+        "grounded_count": { "type": "integer", "minimum": 0 },
+        "unsupported_count": { "type": "integer", "minimum": 0 },
+        "abstract_only_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
